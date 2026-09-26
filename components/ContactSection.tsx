@@ -37,7 +37,7 @@ export default function ContactSection() {
             className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-mono font-medium shadow-xs transition-transform active:scale-[0.98]"
           >
             <Mail className="w-4 h-4 text-[#34A853]" />
-            <span>priyasha.praveen@gmail.com</span>
+            <span>priyash6a@gmail.com</span>
           </a>
 
           <button
