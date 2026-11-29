@@ -520,7 +520,7 @@ export default function HowIThink() {
             <span className="uppercase tracking-widest font-semibold">What I Actually Learned</span>
           </div>
           <p className="text-2xl sm:text-3xl font-medium tracking-tight leading-snug">
-            &ldquo;When business deadlines clash with system readiness, your job isn't to force a perfect solution—it's to engineer a safe fallback.&rdquo;
+            &ldquo;When business deadlines clash with system readiness, your job isn&apos;t to force a perfect solution—it&apos;s to engineer a safe fallback.&rdquo;
           </p>
           <p className="text-neutral-400 text-xs sm:text-sm font-normal max-w-2xl pt-1">
             Automating standard targets is straightforward. The real value in this 48-hour crunch came from building a dual-stage exception routing framework that protected edge cases from failing silently, safeguarding both payout accuracy and executive trust.
