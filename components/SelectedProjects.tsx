@@ -11,8 +11,10 @@ interface Project {
   description: string;
   tags: string[];
   githubUrl: string;
+  subtitle?: string;
   liveDemoUrl?: string;
   metrics?: { value: string; label: string }[];
+  findings?: string[];
   isComingSoon?: boolean;
 }
 
@@ -39,6 +41,28 @@ const projects: Project[] = [
     ],
     liveDemoUrl: 'https://waiting-in-the-big-apple.streamlit.app',
     githubUrl: 'https://github.com/PriyashaPraveen/nyc-wait-explorer',
+  },
+  {
+    id: 'beyond-the-sale',
+    title: 'Beyond the Sale',
+    subtitle: 'U.S. Retail & Commercial Intelligence',
+    repoName: 'retail-revenue-intelligence',
+    description:
+      'An interactive commercial intelligence platform analyzing U.S. retail performance, sector growth, inventory pressures, and emerging commercial risks using official economic data.',
+    tags: ['Python', 'Pandas', 'NumPy', 'Plotly', 'Streamlit', 'FRED'],
+    metrics: [
+      { value: '14', label: 'official economic time series' },
+      { value: '11', label: 'retail and food service categories' },
+      { value: '6', label: 'analytical modules' },
+    ],
+    findings: [
+      'Nonstore retailers led sector growth at 11.8% YoY in October 2026.',
+      'Identified approximately 10.9 percentage points of sector growth dispersion.',
+      'Applied statistical analysis to support commercial decision-making and risk monitoring.',
+    ],
+    liveDemoUrl: 'https://revenue-blind-spot.streamlit.app/',
+    githubUrl:
+      'https://github.com/PriyashaPraveen/retail-revenue-intelligence',
   },
   {
     id: 'llm-eda',
@@ -149,6 +173,12 @@ export default function SelectedProjects() {
                   {project.title}
                 </h3>
 
+                {project.subtitle && (
+                  <p className="mt-1 text-xs font-mono text-neutral-500">
+                    {project.subtitle}
+                  </p>
+                )}
+
                 {/* Description */}
                 <p className="mt-3 text-sm text-neutral-600 leading-relaxed">
                   {project.description}
@@ -170,6 +200,19 @@ export default function SelectedProjects() {
                       </div>
                     ))}
                   </div>
+                )}
+
+                {project.findings && (
+                  <ul className="mt-4 space-y-2 text-xs leading-relaxed text-neutral-600">
+                    {project.findings.map((finding) => (
+                      <li key={finding} className="flex gap-2">
+                        <span className="text-[#34A853]" aria-hidden="true">
+                          •
+                        </span>
+                        <span>{finding}</span>
+                      </li>
+                    ))}
+                  </ul>
                 )}
 
                 {/* Tags */}
